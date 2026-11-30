@@ -50,13 +50,15 @@
                 (input)="onDraft(row.categoryId, $event)"
               />
             </div>
-            <button class="btn btn-secondary" type="submit">Salvar</button>
+            <div class="budget-actions">
+              <button class="btn btn-secondary" type="submit">Salvar</button>
+              @if (savedId() === row.categoryId) {
+                <p class="saved-note" aria-live="polite">Meta salva</p>
+              }
+            </div>
           </div>
           @if (error(row.categoryId)) {
             <p class="field-error">{{ error(row.categoryId) }}</p>
-          }
-          @if (savedId() === row.categoryId) {
-            <p class="saved-note" aria-live="polite">Meta salva</p>
           }
         </form>
       </li>

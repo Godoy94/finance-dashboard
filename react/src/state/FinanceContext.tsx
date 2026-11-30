@@ -58,8 +58,9 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
     saveFinanceData(localStorage, data);
   }, [data]);
 
+  applyTheme(theme);
+
   useEffect(() => {
-    applyTheme(theme);
     persistTheme(localStorage, theme);
   }, [theme]);
 

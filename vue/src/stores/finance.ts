@@ -57,6 +57,7 @@ export const useFinanceStore = defineStore('finance', () => {
 
   function toggleTheme() {
     theme.value = theme.value === 'dark' ? 'light' : 'dark';
+    applyTheme(theme.value);
   }
 
   function saveTransaction(transaction: Transaction) {

@@ -94,16 +94,18 @@ export function BudgetBoard({ editable }: { editable: boolean }) {
                   onChange={(event) => setDrafts((current) => ({ ...current, [row.categoryId]: event.target.value }))}
                 />
               </div>
-              <button className="btn btn-secondary" type="submit">
-                Salvar
-              </button>
+              <div className="budget-actions">
+                <button className="btn btn-secondary" type="submit">
+                  Salvar
+                </button>
+                {savedId === row.categoryId ? (
+                  <p className="saved-note" aria-live="polite">
+                    Meta salva
+                  </p>
+                ) : null}
+              </div>
             </div>
             {errors[row.categoryId] ? <p className="field-error">{errors[row.categoryId]}</p> : null}
-            {savedId === row.categoryId ? (
-              <p className="saved-note" aria-live="polite">
-                Meta salva
-              </p>
-            ) : null}
           </form>
         </li>
       ))}

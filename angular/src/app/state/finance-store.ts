@@ -54,7 +54,9 @@ export class FinanceStore {
   }
 
   toggleTheme(): void {
-    this.theme.update((theme) => (theme === 'dark' ? 'light' : 'dark'));
+    const next = this.theme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    this.theme.set(next);
   }
 
   saveTransaction(transaction: Transaction): void {

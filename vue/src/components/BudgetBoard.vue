@@ -66,10 +66,12 @@ function save(categoryId: string) {
             <span>R$</span>
             <input :id="`meta-${row.categoryId}`" v-model="drafts[row.categoryId]" class="field-input" inputmode="decimal" :aria-invalid="Boolean(errors[row.categoryId])" />
           </div>
-          <button class="btn btn-secondary" type="submit">Salvar</button>
+          <div class="budget-actions">
+            <button class="btn btn-secondary" type="submit">Salvar</button>
+            <p v-if="savedId === row.categoryId" class="saved-note" aria-live="polite">Meta salva</p>
+          </div>
         </div>
         <p v-if="errors[row.categoryId]" class="field-error">{{ errors[row.categoryId] }}</p>
-        <p v-if="savedId === row.categoryId" class="saved-note" aria-live="polite">Meta salva</p>
       </form>
     </li>
   </ul>
