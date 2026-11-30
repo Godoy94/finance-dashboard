@@ -1,0 +1,67 @@
+@if (!editable()) {
+  <ul class="budget-compact">
+    @for (row of store.budgetRows(); track row.categoryId) {
+      <li>
+        <div class="compact-label">
+          <span class="inline-meta">
+            <span class="dot" [style.background]="row.color"></span>
+            {{ row.name }}
+          </span>
+          <span>{{ row.limit > 0 ? percentOf(row.ratio) + '%' : 'Sem meta' }}</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="barWidth(row.ratio)" [attr.aria-label]="'Progresso de ' + row.name">
+          <span class="bar-fill" [style.width.%]="barWidth(row.ratio)" [style.background]="row.over ? 'var(--danger)' : row.color"></span>
+        </div>
+      </li>
+    }
+  </ul>
+} @else {
+  <ul class="budget-grid">
+    @for (row of store.budgetRows(); track row.categoryId) {
+      <li class="card budget-card">
+        <div class="budget-top">
+          <span class="inline-meta">
+            <span class="dot" [style.background]="row.color"></span>
+            <h3>{{ row.name }}</h3>
+          </span>
+          @if (row.over) {
+            <span class="pill">Acima da meta</span>
+          }
+        </div>
+        <p class="budget-values">
+          <strong>{{ formatBRL(row.spent) }}</strong>
+          <span>{{ row.limit > 0 ? 'de ' + formatBRL(row.limit) : 'sem meta definida' }}</span>
+        </p>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="barWidth(row.ratio)" [attr.aria-label]="'Progresso de ' + row.name">
+          <span class="bar-fill" [style.width.%]="barWidth(row.ratio)" [style.background]="row.over ? 'var(--danger)' : row.color"></span>
+        </div>
+        <p class="budget-percent">{{ row.limit > 0 ? percentOf(row.ratio) + '% da meta' : 'Defina um limite mensal.' }}</p>
+        <form (submit)="save(row.categoryId, $event)">
+          <label class="field-label" [attr.for]="'meta-' + row.categoryId">Meta mensal</label>
+          <div class="budget-form">
+            <div class="money">
+              <span>R$</span>
+              <input
+                class="field-input"
+                inputmode="decimal"
+                [id]="'meta-' + row.categoryId"
+                [value]="draft(row.categoryId)"
+                [attr.aria-invalid]="error(row.categoryId) ? true : null"
+                (input)="onDraft(row.categoryId, $event)"
+              />
+            </div>
+            <div class="budget-actions">
+              <button class="btn btn-secondary" type="submit">Salvar</button>
+              @if (savedId() === row.categoryId) {
+                <p class="saved-note" aria-live="polite">Meta salva</p>
+              }
+            </div>
+          </div>
+          @if (error(row.categoryId)) {
+            <p class="field-error">{{ error(row.categoryId) }}</p>
+          }
+        </form>
+      </li>
+    }
+  </ul>
+}

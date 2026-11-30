@@ -1,0 +1,32 @@
+<div class="stack">
+  <header class="page-intro">
+    <div>
+      <h1>Lançamentos</h1>
+      <p class="count-label">{{ countLabel() }} em {{ store.monthLabel() }}.</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="openCreate()">
+      <app-icon name="plus" /> Novo lançamento
+    </button>
+  </header>
+  <div class="filters">
+    <div class="segmented" role="tablist" aria-label="Filtrar por tipo">
+      @for (filter of filters; track filter.id) {
+        <button
+          type="button"
+          role="tab"
+          class="segmented-btn"
+          [class.segmented-btn-active]="type() === filter.id"
+          [attr.aria-selected]="type() === filter.id"
+          (click)="type.set(filter.id)"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+    <input class="field-input search" type="search" [value]="query()" (input)="onQuery($event)" placeholder="Buscar por descrição ou categoria" aria-label="Buscar por descrição ou categoria" />
+  </div>
+  <app-transaction-list [transactions]="filtered()" [emptyLabel]="emptyLabel()" (create)="openCreate()" (edit)="openEdit($event)" />
+  @if (session(); as current) {
+    <app-transaction-dialog [transaction]="current.transaction" (closed)="session.set(null)" />
+  }
+</div>

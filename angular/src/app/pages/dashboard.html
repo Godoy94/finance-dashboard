@@ -1,0 +1,35 @@
+<div class="stack">
+  <header class="page-intro">
+    <div>
+      <h1>Painel</h1>
+      <p>Um retrato de {{ store.monthLabel() }}.</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="openCreate()">
+      <app-icon name="plus" /> Novo lançamento
+    </button>
+  </header>
+  <app-summary-cards />
+  <app-charts [rows]="store.spending()" [points]="store.evolution()" [theme]="store.theme()" />
+  <section>
+    <div class="section-head">
+      <h2>Metas do mês</h2>
+      <a class="link" routerLink="/orcamentos">Ajustar metas</a>
+    </div>
+    <app-budget-board />
+  </section>
+  <section>
+    <div class="section-head">
+      <h2>Lançamentos recentes</h2>
+      <a class="link" routerLink="/lancamentos">Ver todos</a>
+    </div>
+    <app-transaction-list
+      [transactions]="store.monthTransactions().slice(0, 5)"
+      [emptyLabel]="'Nenhum lançamento em ' + store.monthLabel() + '.'"
+      (create)="openCreate()"
+      (edit)="openEdit($event)"
+    />
+  </section>
+  @if (session(); as current) {
+    <app-transaction-dialog [transaction]="current.transaction" (closed)="session.set(null)" />
+  }
+</div>

@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "npm test --prefix angular && npm test --prefix react && npm test --prefix vue",
+    "build": "npm run build --prefix angular && npm run build --prefix react && npm run build --prefix vue"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
