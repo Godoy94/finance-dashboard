@@ -1,0 +1,62 @@
+<section class="charts-grid">
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2>Por categoria</h2>
+        <p>Despesas do mês selecionado.</p>
+      </div>
+    </div>
+    @if (rows().length === 0) {
+      <div class="empty"><p>Sem despesas neste mês.</p></div>
+    } @else {
+      <div class="chart-frame">
+        <canvas #spending aria-label="Gráfico de despesas por categoria"></canvas>
+      </div>
+      <ul class="legend">
+        @for (row of rows(); track row.categoryId) {
+          <li class="legend-item">
+            <span class="inline-meta">
+              <span class="dot" [style.background]="row.color"></span>
+              {{ row.name }}
+            </span>
+            <strong>{{ formatBRL(row.total) }}</strong>
+          </li>
+        }
+      </ul>
+    }
+  </article>
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2>Evolução</h2>
+        <p>Receitas e despesas nos últimos 6 meses.</p>
+      </div>
+      <div class="chart-key" aria-hidden="true">
+        <span><i class="swatch" style="background: var(--accent)"></i> Receitas</span>
+        <span><i class="swatch" style="background: var(--copper)"></i> Despesas</span>
+      </div>
+    </div>
+    <div class="chart-frame">
+      <canvas #evolution aria-label="Gráfico de evolução de receitas e despesas"></canvas>
+    </div>
+    <table class="sr-only">
+      <caption>Evolução de receitas e despesas</caption>
+      <thead>
+        <tr>
+          <th>Mês</th>
+          <th>Receitas</th>
+          <th>Despesas</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (point of points(); track point.month) {
+          <tr>
+            <td>{{ point.label }}</td>
+            <td>{{ formatBRL(point.income) }}</td>
+            <td>{{ formatBRL(point.expense) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </article>
+</section>

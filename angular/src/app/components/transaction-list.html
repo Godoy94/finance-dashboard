@@ -1,0 +1,45 @@
+@if (transactions().length === 0) {
+  <div class="card empty">
+    <h2>Nada por aqui</h2>
+    <p>{{ emptyLabel() }}</p>
+    <button type="button" class="btn btn-primary" (click)="create.emit()">
+      <app-icon name="plus" /> Novo lançamento
+    </button>
+  </div>
+} @else {
+  <div class="tx-card">
+    @for (transaction of transactions(); track transaction.id) {
+      <article class="tx-row">
+        <div class="tx-main">
+          <span class="dot" [style.background]="categoryById(transaction.categoryId)?.color ?? '#8a8178'"></span>
+          <span class="tx-copy">
+            <span class="tx-title">{{ transaction.description }}</span>
+            <span class="tx-meta">{{ categoryById(transaction.categoryId)?.name ?? 'Categoria' }} · {{ formatDay(transaction.date) }}</span>
+          </span>
+        </div>
+        <div class="tx-side">
+          <strong class="amount" [class.amount-income]="transaction.type === 'income'" [class.amount-expense]="transaction.type === 'expense'">
+            {{ formatSigned(transaction.type, transaction.amount) }}
+          </strong>
+          <div class="icon-actions">
+            <button type="button" class="icon-btn" [attr.aria-label]="'Editar ' + transaction.description" (click)="edit.emit(transaction)">
+              <app-icon name="pencil" />
+            </button>
+            <button type="button" class="icon-btn" [attr.aria-label]="'Excluir ' + transaction.description" (click)="pending.set(transaction)">
+              <app-icon name="trash" />
+            </button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+  @if (pending(); as transaction) {
+    <app-confirm-dialog
+      [title]="'Excluir “' + transaction.description + '”?'"
+      body="Essa ação não pode ser desfeita."
+      confirmLabel="Excluir"
+      (confirmed)="remove()"
+      (closed)="pending.set(null)"
+    />
+  }
+}
