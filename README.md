@@ -48,6 +48,20 @@ npm run build
 
 Na raiz, `npm test` e `npm run build` rodam as três pastas em sequência. Cada uma instala as próprias dependências.
 
+## Testes
+
+`npm test` na raiz entra em cada pasta e roda a suíte. Para uma versão só, o mesmo comando dentro de `angular/`, `react/` ou `vue/`.
+
+Não é um teste que só abre a tela. A suíte passa pela regra de negócio — valores em real, datas, saldo, filtros, metas, o exemplo inicial e o `localStorage` — e pelos fluxos de quem usa o painel. Entram o mês vazio, o formulário com descrição, valor ou data inválidos, lançar, editar e excluir (com a confirmação), a busca, o filtro de receitas e despesas, a troca de mês, o tema claro e escuro, a meta que passa do limite e o armazenamento corrompido.
+
+| Pasta | Comando | Como roda |
+| --- | --- | --- |
+| `angular/` | `npm test` | Vitest, pelo `ng test` |
+| `react/` | `npm test` | Vitest e Testing Library |
+| `vue/` | `npm test` | Vitest e Testing Library |
+
+O React também tem `npm run lint`. No GitHub Actions, o workflow de CI instala as dependências, faz o build, roda o lint onde ele existe e executa os testes das três versões.
+
 ## Deploy na Vercel
 
 Cada pasta é um projeto separado. No painel da Vercel:
@@ -81,6 +95,4 @@ A regra de negócio mora em funções puras (`finance.ts` em cada app). A interf
 | Componentes | Standalone components, templates com `@if` e `@for` | Funções TSX | Single-file components, `<script setup>` e Composition API |
 | Formulários | Reactive Forms (`FormGroup` e `formControlName`) | Campos controlados | `v-model` |
 | Rotas | `@angular/router` (`provideRouter`) | React Router (`createBrowserRouter`) | Vue Router (`createRouter`) |
-| Testes | Vitest pelo `ng test`, em `src/app/core/finance.spec.ts` | Vitest em `src/lib/finance.spec.ts` | Vitest em `src/lib/finance.spec.ts` |
-
-Os testes cobrem saldo, filtros, série mensal, metas, validação do formulário em português, inclusão/edição/remoção e a leitura do `localStorage`.
+| Testes | Vitest pelo `ng test`: regra de negócio e fluxos da tela | Vitest e Testing Library | Vitest e Testing Library |

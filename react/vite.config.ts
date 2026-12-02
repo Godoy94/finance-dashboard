@@ -5,7 +5,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
-    environment: 'node',
-    include: ['src/**/*.spec.ts'],
+    environment: 'happy-dom',
+    include: ['src/**/*.spec.ts', 'src/**/*.spec.tsx'],
+    setupFiles: ['src/test/setup.ts'],
   },
 });

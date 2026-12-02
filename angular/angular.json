@@ -98,7 +98,8 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "buildTarget": "angular:build:development",
-            "tsConfig": "tsconfig.spec.json"
+            "tsConfig": "tsconfig.spec.json",
+            "isolate": true
           }
         }
       }

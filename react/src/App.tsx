@@ -1,27 +1,11 @@
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
-import { Shell } from './components/Shell';
-import { BudgetsPage } from './pages/BudgetsPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { TransactionsPage } from './pages/TransactionsPage';
+import { RouterProvider, type RouterProviderProps } from 'react-router-dom';
+import { router } from './router';
 import { FinanceProvider } from './state/FinanceContext';
 
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <Shell />,
-    children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'lancamentos', element: <TransactionsPage /> },
-      { path: 'orcamentos', element: <BudgetsPage /> },
-      { path: '*', element: <Navigate to="/" replace /> },
-    ],
-  },
-]);
-
-export default function App() {
+export default function App({ router: instance = router }: { router?: RouterProviderProps['router'] }) {
   return (
     <FinanceProvider>
-      <RouterProvider router={router} />
+      <RouterProvider router={instance} />
     </FinanceProvider>
   );
 }
